@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyber Security Lab - Hacking Sandbox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="glow-bg"></div>
+  
+  <header>
+    <div class="logo">
+      <span class="neon-text">CYBER</span><span class="neon-text-alt">LAB</span>
+    </div>
+    <div class="status-indicator">
+      <span class="dot pulse"></span> MODO ENTRENAMIENTO ACTIVO
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Navegación de pestañas -->
+    <nav class="tab-navigation">
+      <button class="tab-btn active" id="tab-sqli" onclick="switchTab('sqli')">
+        <span class="icon">🔍</span> SQL Injection
+      </button>
+      <button class="tab-btn" id="tab-xss" onclick="switchTab('xss')">
+        <span class="icon">💬</span> Cross-Site Scripting
+      </button>
+      <button class="tab-btn" id="tab-cmd" onclick="switchTab('cmd')">
+        <span class="icon">💻</span> Command Injection
+      </button>
+    </nav>
+
+    <!-- Sección SQL Injection -->
+    <section id="content-sqli" class="tab-content active">
+      <div class="card">
+        <div class="card-header">
+          <h2>Búsqueda de Base de Datos (Vulnerable)</h2>
+          <p class="description">Intenta consultar información de usuarios. El backend concatena directamente tu entrada sin parametrizar.</p>
+        </div>
+        <div class="card-body">
+          <div class="input-group">
+            <input type="text" id="sqli-input" placeholder="Nombre de usuario (ej: admin, o inyección SQL)" autocomplete="off">
+            <button class="btn btn-primary" onclick="testSQLi()">Buscar</button>
+          </div>
+          
+          <div class="terminal-box">
+            <div class="terminal-header">
+              <span>CONSULTA SQL GENERADA EN EL SERVIDOR</span>
+            </div>
+            <pre class="terminal-body" id="sqli-query">Esperando consulta...</pre>
+          </div>
+
+          <div class="results-container">
+            <h3>Resultados Obtenidos</h3>
+            <div class="table-wrapper">
+              <table id="sqli-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Usuario</th>
+                    <th>Rol</th>
+                    <th>Email</th>
+                    <th>Secreto / Flag</th>
+                  </tr>
+                </thead>
+                <tbody id="sqli-results-body">
+                  <tr>
+                    <td colspan="5" class="empty-state">No se han realizado consultas aún.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección XSS -->
+    <section id="content-xss" class="tab-content">
+      <div class="card">
+        <div class="card-header">
+          <h2>Muro de Comentarios Vivos (Stored XSS)</h2>
+          <p class="description">Los comentarios se insertan en el DOM directamente sin escapar HTML. ¡Prueba a inyectar un payload XSS!</p>
+        </div>
+        <div class="card-body">
+          <div class="comment-form">
+            <div class="form-row">
+              <input type="text" id="xss-author" placeholder="Tu Alias / Hacker Tag" autocomplete="off">
+            </div>
+            <div class="form-row">
+              <textarea id="xss-text" placeholder="Escribe tu mensaje..."></textarea>
+            </div>
+            <button class="btn btn-alt" onclick="submitXSS()">Publicar Comentario</button>
+          </div>
+
+          <div class="comments-section">
+            <h3>Muro de Comentarios Activos</h3>
+            <div id="comments-list" class="comments-list">
+              <!-- Comentarios se cargarán dinámicamente -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Command Injection -->
+    <section id="content-cmd" class="tab-content">
+      <div class="card">
+        <div class="card-header">
+          <h2>Herramienta de Diagnóstico de Red (RCE)</h2>
+          <p class="description">El servidor ejecuta un comando 'ping' concatenando directamente el input recibido del usuario.</p>
+        </div>
+        <div class="card-body">
+          <div class="input-group">
+            <input type="text" id="cmd-input" placeholder="127.0.0.1 (Prueba concatenar comandos con & o &&)" autocomplete="off">
+            <button class="btn btn-primary" onclick="testPing()">Ejecutar Ping</button>
+          </div>
+          
+          <div class="terminal-box console-box">
+            <div class="terminal-header">
+              <span>SALIDA DE LA CONSOLA DEL SISTEMA</span>
+            </div>
+            <pre class="terminal-body console-body" id="cmd-output">Microsoft Windows [Versión 10.0.19045]
+(c) Microsoft Corporation. Todos los derechos reservados.
+
+C:\workspace\web> _</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Diseñado con fines de entrenamiento y pruebas de penetración locales. No expongas esta aplicación a redes públicas.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
