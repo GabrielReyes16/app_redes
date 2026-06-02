@@ -3,142 +3,123 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cyber Security Lab - Hacking Sandbox</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <title>Cyber Security Lab - Endpoints</title>
+  <style>
+    body {
+      font-family: monospace;
+      background-color: #121212;
+      color: #00ff00;
+      padding: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    h1, h2 {
+      border-bottom: 1px solid #00ff00;
+      padding-bottom: 5px;
+    }
+    .endpoint-card {
+      background: #1e1e1e;
+      border: 1px solid #333;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 4px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      background: #000;
+      border: 1px solid #00ff00;
+      color: #00ff00;
+      padding: 8px;
+      font-family: monospace;
+      margin-top: 5px;
+      box-sizing: border-box;
+    }
+    input[type="submit"], button {
+      background: #00ff00;
+      color: #000;
+      border: none;
+      padding: 8px 15px;
+      margin-top: 10px;
+      font-family: monospace;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    input[type="submit"]:hover, button:hover {
+      background: #00aa00;
+    }
+    pre {
+      background: #000;
+      padding: 10px;
+      border: 1px solid #333;
+      overflow-x: auto;
+    }
+    .info {
+      color: #888;
+    }
+  </style>
 </head>
 <body>
-  <div class="glow-bg"></div>
+  <h1>Cyber Security Lab - Sandbox de Pruebas</h1>
+  <p>Esta aplicación expone endpoints vulnerables diseñados para pruebas de hacking externas (cURL, Postman, Python, SQLMap, etc.).</p>
   
-  <header>
-    <div class="logo">
-      <span class="neon-text">CYBER</span><span class="neon-text-alt">LAB</span>
+  <!-- 1. SQLi -->
+  <div class="endpoint-card">
+    <h2>1. SQL Injection (SQLi)</h2>
+    <p class="info"><strong>POST /api/sqli</strong> - Content-Type: application/json o x-www-form-urlencoded</p>
+    <pre>
+Payload JSON:
+{
+  "query": "' OR '1'='1"
+}</pre>
+    <form action="/api/sqli" method="POST">
+      <label for="sqli-query">Consulta SQL (username):</label>
+      <input type="text" id="sqli-query" name="query" placeholder="' OR '1'='1">
+      <input type="submit" value="Enviar Petición (POST)">
+    </form>
+  </div>
+
+  <!-- 2. XSS -->
+  <div class="endpoint-card">
+    <h2>2. Stored XSS</h2>
+    <p class="info"><strong>POST /api/xss</strong> (Crear comentario) | <strong>GET /api/xss</strong> (Ver comentarios)</p>
+    <pre>
+Payload JSON:
+{
+  "author": "hacker",
+  "text": "&lt;script&gt;alert(1)&lt;/script&gt;"
+}</pre>
+    <form action="/api/xss" method="POST">
+      <label for="xss-author">Autor:</label>
+      <input type="text" id="xss-author" name="author" placeholder="HackerTag">
+      <label for="xss-text">Comentario:</label>
+      <textarea id="xss-text" name="text" placeholder="<script>alert(1)</script>"></textarea>
+      <input type="submit" value="Publicar Comentario (POST)">
+    </form>
+    
+    <div style="margin-top: 15px;">
+      <a href="/api/xss" target="_blank" style="color: #00ff00;">[ Ver comentarios guardados (GET /api/xss) ]</a>
     </div>
-    <div class="status-indicator">
-      <span class="dot pulse"></span> MODO ENTRENAMIENTO ACTIVO
-    </div>
-  </header>
+  </div>
 
-  <main class="container">
-    <!-- Navegación de pestañas -->
-    <nav class="tab-navigation">
-      <button class="tab-btn active" id="tab-sqli" onclick="switchTab('sqli')">
-        <span class="icon">🔍</span> SQL Injection
-      </button>
-      <button class="tab-btn" id="tab-xss" onclick="switchTab('xss')">
-        <span class="icon">💬</span> Cross-Site Scripting
-      </button>
-      <button class="tab-btn" id="tab-cmd" onclick="switchTab('cmd')">
-        <span class="icon">💻</span> Command Injection
-      </button>
-    </nav>
-
-    <!-- Sección SQL Injection -->
-    <section id="content-sqli" class="tab-content active">
-      <div class="card">
-        <div class="card-header">
-          <h2>Búsqueda de Base de Datos (Vulnerable)</h2>
-          <p class="description">Intenta consultar información de usuarios. El backend concatena directamente tu entrada sin parametrizar.</p>
-        </div>
-        <div class="card-body">
-          <div class="input-group">
-            <input type="text" id="sqli-input" placeholder="Nombre de usuario (ej: admin, o inyección SQL)" autocomplete="off">
-            <button class="btn btn-primary" onclick="testSQLi()">Buscar</button>
-          </div>
-          
-          <div class="terminal-box">
-            <div class="terminal-header">
-              <span>CONSULTA SQL GENERADA EN EL SERVIDOR</span>
-            </div>
-            <pre class="terminal-body" id="sqli-query">Esperando consulta...</pre>
-          </div>
-
-          <div class="results-container">
-            <h3>Resultados Obtenidos</h3>
-            <div class="table-wrapper">
-              <table id="sqli-table">
-                <thead>
-                  <tr>
-                    <th>ID</th>
-                    <th>Usuario</th>
-                    <th>Rol</th>
-                    <th>Email</th>
-                    <th>Secreto / Flag</th>
-                  </tr>
-                </thead>
-                <tbody id="sqli-results-body">
-                  <tr>
-                    <td colspan="5" class="empty-state">No se han realizado consultas aún.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Sección XSS -->
-    <section id="content-xss" class="tab-content">
-      <div class="card">
-        <div class="card-header">
-          <h2>Muro de Comentarios Vivos (Stored XSS)</h2>
-          <p class="description">Los comentarios se insertan en el DOM directamente sin escapar HTML. ¡Prueba a inyectar un payload XSS!</p>
-        </div>
-        <div class="card-body">
-          <div class="comment-form">
-            <div class="form-row">
-              <input type="text" id="xss-author" placeholder="Tu Alias / Hacker Tag" autocomplete="off">
-            </div>
-            <div class="form-row">
-              <textarea id="xss-text" placeholder="Escribe tu mensaje..."></textarea>
-            </div>
-            <button class="btn btn-alt" onclick="submitXSS()">Publicar Comentario</button>
-          </div>
-
-          <div class="comments-section">
-            <h3>Muro de Comentarios Activos</h3>
-            <div id="comments-list" class="comments-list">
-              <!-- Comentarios se cargarán dinámicamente -->
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Sección Command Injection -->
-    <section id="content-cmd" class="tab-content">
-      <div class="card">
-        <div class="card-header">
-          <h2>Herramienta de Diagnóstico de Red (RCE)</h2>
-          <p class="description">El servidor ejecuta un comando 'ping' concatenando directamente el input recibido del usuario.</p>
-        </div>
-        <div class="card-body">
-          <div class="input-group">
-            <input type="text" id="cmd-input" placeholder="127.0.0.1 (Prueba concatenar comandos con & o &&)" autocomplete="off">
-            <button class="btn btn-primary" onclick="testPing()">Ejecutar Ping</button>
-          </div>
-          
-          <div class="terminal-box console-box">
-            <div class="terminal-header">
-              <span>SALIDA DE LA CONSOLA DEL SISTEMA</span>
-            </div>
-            <pre class="terminal-body console-body" id="cmd-output">Microsoft Windows [Versión 10.0.19045]
-(c) Microsoft Corporation. Todos los derechos reservados.
-
-C:\workspace\web> _</pre>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <p>Diseñado con fines de entrenamiento y pruebas de penetración locales. No expongas esta aplicación a redes públicas.</p>
-  </footer>
-
-  <script src="app.js"></script>
+  <!-- 3. Command Injection -->
+  <div class="endpoint-card">
+    <h2>3. Command Injection</h2>
+    <p class="info"><strong>POST /api/ping</strong> - Content-Type: application/json o x-www-form-urlencoded</p>
+    <pre>
+Payload JSON:
+{
+  "ip": "127.0.0.1 & dir"
+}</pre>
+    <form action="/api/ping" method="POST">
+      <label for="ping-ip">IP / Host:</label>
+      <input type="text" id="ping-ip" name="ip" placeholder="127.0.0.1 & dir">
+      <input type="submit" value="Ejecutar Ping (POST)">
+    </form>
+  </div>
 </body>
 </html>
