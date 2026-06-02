@@ -2,124 +2,27 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cyber Security Lab - Endpoints</title>
+  <title>Cyber Security Lab</title>
   <style>
     body {
-      font-family: monospace;
       background-color: #121212;
       color: #00ff00;
-      padding: 20px;
-      max-width: 800px;
-      margin: 0 auto;
+      font-family: monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
     }
-    h1, h2 {
-      border-bottom: 1px solid #00ff00;
-      padding-bottom: 5px;
-    }
-    .endpoint-card {
-      background: #1e1e1e;
-      border: 1px solid #333;
-      padding: 15px;
-      margin-bottom: 20px;
-      border-radius: 4px;
-    }
-    label {
-      display: block;
-      margin-top: 10px;
-      font-weight: bold;
-    }
-    input[type="text"], textarea {
-      width: 100%;
-      background: #000;
+    h1 {
       border: 1px solid #00ff00;
-      color: #00ff00;
-      padding: 8px;
-      font-family: monospace;
-      margin-top: 5px;
-      box-sizing: border-box;
-    }
-    input[type="submit"], button {
-      background: #00ff00;
-      color: #000;
-      border: none;
-      padding: 8px 15px;
-      margin-top: 10px;
-      font-family: monospace;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    input[type="submit"]:hover, button:hover {
-      background: #00aa00;
-    }
-    pre {
-      background: #000;
-      padding: 10px;
-      border: 1px solid #333;
-      overflow-x: auto;
-    }
-    .info {
-      color: #888;
+      padding: 20px;
+      border-radius: 4px;
+      background-color: #1a1a1a;
     }
   </style>
 </head>
 <body>
-  <h1>Cyber Security Lab - Sandbox de Pruebas</h1>
-  <p>Esta aplicación expone endpoints vulnerables diseñados para pruebas de hacking externas (cURL, Postman, Python, SQLMap, etc.).</p>
-  
-  <!-- 1. SQLi -->
-  <div class="endpoint-card">
-    <h2>1. SQL Injection (SQLi)</h2>
-    <p class="info"><strong>POST /api/sqli</strong> - Content-Type: application/json o x-www-form-urlencoded</p>
-    <pre>
-Payload JSON:
-{
-  "query": "' OR '1'='1"
-}</pre>
-    <form action="/api/sqli" method="POST">
-      <label for="sqli-query">Consulta SQL (username):</label>
-      <input type="text" id="sqli-query" name="query" placeholder="' OR '1'='1">
-      <input type="submit" value="Enviar Petición (POST)">
-    </form>
-  </div>
-
-  <!-- 2. XSS -->
-  <div class="endpoint-card">
-    <h2>2. Stored XSS</h2>
-    <p class="info"><strong>POST /api/xss</strong> (Crear comentario) | <strong>GET /api/xss</strong> (Ver comentarios)</p>
-    <pre>
-Payload JSON:
-{
-  "author": "hacker",
-  "text": "&lt;script&gt;alert(1)&lt;/script&gt;"
-}</pre>
-    <form action="/api/xss" method="POST">
-      <label for="xss-author">Autor:</label>
-      <input type="text" id="xss-author" name="author" placeholder="HackerTag">
-      <label for="xss-text">Comentario:</label>
-      <textarea id="xss-text" name="text" placeholder="<script>alert(1)</script>"></textarea>
-      <input type="submit" value="Publicar Comentario (POST)">
-    </form>
-    
-    <div style="margin-top: 15px;">
-      <a href="/api/xss" target="_blank" style="color: #00ff00;">[ Ver comentarios guardados (GET /api/xss) ]</a>
-    </div>
-  </div>
-
-  <!-- 3. Command Injection -->
-  <div class="endpoint-card">
-    <h2>3. Command Injection</h2>
-    <p class="info"><strong>POST /api/ping</strong> - Content-Type: application/json o x-www-form-urlencoded</p>
-    <pre>
-Payload JSON:
-{
-  "ip": "127.0.0.1 & dir"
-}</pre>
-    <form action="/api/ping" method="POST">
-      <label for="ping-ip">IP / Host:</label>
-      <input type="text" id="ping-ip" name="ip" placeholder="127.0.0.1 & dir">
-      <input type="submit" value="Ejecutar Ping (POST)">
-    </form>
-  </div>
+  <h1>esta es mi web esperando a ser atacada</h1>
 </body>
 </html>
